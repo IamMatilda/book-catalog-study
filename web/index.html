@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Поиск книг по названию и автору в каталоге Open Library.">
+  <title>Книжная полка</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/catalog.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/"><span class="book-mark" aria-hidden="true"></span>Книжная полка</a>
+      <a class="source-link" href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="search-panel" aria-labelledby="page-title">
+        <div class="search-content">
+          <h1 id="page-title">Найдите свою<br class="desktop-break"> следующую книгу</h1>
+          <form id="search-form" action="/" role="search">
+            <label class="sr-only" for="search-input">Название книги или имя автора</label>
+            <div class="search-field">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input type="search" id="search-input" name="q" placeholder="Название книги или имя автора" maxlength="120" required>
+              <button class="search-button" type="submit">Найти</button>
+            </div>
+          </form>
+          <div class="examples">
+            <span>Попробуйте</span>
+            <button type="button" data-query="Dune">Dune</button>
+            <button type="button" data-query="Булгаков">Булгаков</button>
+            <button type="button" data-query="Гарри Поттер">Гарри Поттер</button>
+          </div>
+        </div>
+        <div class="shelf-art" aria-hidden="true">
+          <div class="shelf-book shelf-book--rust"></div>
+          <div class="shelf-book shelf-book--gold"></div>
+          <div class="shelf-book shelf-book--sage"></div>
+        </div>
+      </section>
+
+      <section id="results" class="results" aria-labelledby="results-title" hidden>
+        <header class="results-header">
+          <h2 id="results-title">Результаты поиска</h2>
+          <p id="search-status" role="status"></p>
+        </header>
+        <div id="book-grid" class="book-grid" aria-busy="false"></div>
+        <div id="search-error" class="search-error" hidden>
+          <button id="retry-button" class="outline-button" type="button">Повторить</button>
+        </div>
+        <nav id="pagination" class="pagination" aria-label="Страницы результатов" hidden>
+          <button id="previous-page" class="outline-button" type="button">← Назад</button>
+          <span id="page-number"></span>
+          <button id="next-page" class="outline-button" type="button">Дальше →</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
